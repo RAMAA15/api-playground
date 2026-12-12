@@ -1,0 +1,265 @@
+/* ==========================================================================
+   API Playground - Application Shell, Grid & Responsive Layout
+   ========================================================================== */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+}
+
+/* Top Header Bar */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: var(--header-height);
+  padding: 0 var(--space-5);
+  background-color: var(--bg-app);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-brand-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+/* Body Container (Sidebar + Main Workbench) */
+.app-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+/* Left Navigation Sidebar */
+.app-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  padding: var(--space-4) var(--space-3);
+  background-color: var(--bg-app);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: var(--header-height) 0 0 0;
+  z-index: 24;
+  background-color: var(--bg-backdrop);
+}
+
+/* Main Content Area */
+.main-workbench {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--bg-canvas);
+}
+
+.workspace-view {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Request Tabs Strip + Elevated Workbench Container */
+.request-tabs-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  padding-right: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.request-tabs-list {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.workbench-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Request Builder Bar */
+.request-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+/* Middle Two-Column Split: Request Config + Response Info */
+.workbench-middle-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+/* Bottom Two-Column Split: Request History + Response Body Viewer */
+.workbench-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.92fr) minmax(0, 1.85fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+/* Mobile Menu Button Hidden on Desktop */
+.mobile-menu-btn {
+  display: none;
+}
+
+/* ==========================================================================
+   Tablet Breakpoint (<= 1024px)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 196px;
+  }
+
+  .main-workbench {
+    padding: var(--space-4);
+  }
+
+  .workbench-middle-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(240px, 1fr);
+  }
+
+  .workbench-bottom-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Small Tablet / Large Mobile Breakpoint (<= 880px)
+   ========================================================================== */
+
+@media (max-width: 880px) {
+  .workbench-middle-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Mobile Breakpoint (<= 768px)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .app-header {
+    padding: 0 var(--space-3);
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .app-sidebar {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    bottom: 0;
+    z-index: 25;
+    width: min(260px, 82vw);
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform var(--transition-normal), visibility 0s linear var(--transition-normal);
+    box-shadow: var(--shadow-md);
+    overflow-y: auto;
+  }
+
+  .app-sidebar.is-open {
+    visibility: visible;
+    transform: translateX(0);
+    transition: transform var(--transition-normal), visibility 0s;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+  }
+
+  .main-workbench {
+    padding: var(--space-3);
+  }
+
+  .workbench-panel {
+    padding: var(--space-3);
+    gap: var(--space-3);
+    border-radius: var(--radius-md);
+  }
+
+  .request-bar {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  .send-action-group {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .btn-send {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .brand-subtitle {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-title {
+    font-size: var(--text-lg);
+  }
+
+  .request-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .method-trigger {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .github-btn span {
+    display: none;
+  }
+
+  .tip-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

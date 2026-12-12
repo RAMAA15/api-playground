@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="API Playground — Lightweight Postman-style API testing application."
+  />
+  <title>API Playground — Test • Explore • Build</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-workbench">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Top Application Header -->
+    <header class="app-header" role="banner">
+      <div class="header-brand-group">
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="icon-btn mobile-menu-btn"
+          aria-label="Toggle navigation sidebar"
+          aria-expanded="false"
+          aria-controls="app-sidebar"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="brand">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+              <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+              <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+              <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <h1 class="brand-title">API Playground</h1>
+            <p class="brand-subtitle">Test • Explore • Build</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Switch to light theme"
+          aria-pressed="false"
+          title="Toggle color theme"
+        >
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <a
+          href="https://github.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="github-btn"
+          aria-label="Open GitHub in a new tab"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- Left Navigation Sidebar -->
+      <aside id="app-sidebar" class="app-sidebar" aria-label="Primary navigation">
+        <nav class="sidebar-nav" aria-label="Workspace sections">
+          <ul class="nav-list">
+            <li>
+              <button type="button" class="nav-item is-active" data-nav-view="home" aria-current="page">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Home</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-nav-view="history">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>History</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-nav-view="collections">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Collections</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-nav-view="environments">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                <span>Environments</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-nav-view="settings">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>Settings</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <section class="sidebar-promo" aria-label="About API Playground">
+          <div class="promo-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <p class="promo-title">Build. Test. Learn.</p>
+          <p class="promo-desc">Your Mini Postman for API Testing</p>
+        </section>
+      </aside>
+
+      <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+      <!-- Main Workspace -->
+      <main id="main-workbench" class="main-workbench" tabindex="-1">
+        <!-- Home / Request Workbench View -->
+        <section
+          id="view-home"
+          class="workspace-view is-active"
+          data-view-panel="home"
+          aria-label="API Request Workbench"
+        >
+          <!-- Open Request Tabs Strip -->
+          <div class="request-tabs-bar">
+            <div
+              id="request-tabs-list"
+              class="request-tabs-list"
+              role="tablist"
+              aria-label="Open API requests"
+            >
+              <div class="request-tab-item is-active" data-tab-id="tab-1">
+                <button
+                  type="button"
+                  role="tab"
+                  id="request-tab-1"
+                  class="request-tab-btn"
+                  aria-selected="true"
+                  aria-controls="request-workbench-body"
+                >
+                  <span class="tab-plus-icon" aria-hidden="true">+</span>
+                  <span class="tab-label">New Request</span>
+                </button>
+                <button
+                  type="button"
+                  class="request-tab-close"
+                  aria-label="Close New Request tab"
+                  title="Close tab"
+                >
+                  <span aria-hidden="true">×</span>
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="add-request-tab"
+              class="add-tab-btn"
+              aria-label="Add new request tab"
+              title="New Request"
+            >
+              <span aria-hidden="true">+</span>
+            </button>
+          </div>
+
+          <div id="request-workbench-body" class="workbench-panel">
+            <!-- Request Builder Bar -->
+            <form
+              id="request-form"
+              class="request-bar"
+              novalidate
+              aria-label="HTTP Request Builder"
+            >
+              <div class="method-dropdown" id="method-dropdown">
+                <span id="method-label" class="sr-only">HTTP Method</span>
+                <button
+                  type="button"
+                  id="method-dropdown-trigger"
+                  class="method-trigger method-get"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-labelledby="method-label method-dropdown-trigger"
+                >
+                  <span id="selected-method-text">GET</span>
+                  <svg class="chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <ul
+                  id="method-dropdown-menu"
+                  class="method-menu"
+                  role="listbox"
+                  aria-label="Select HTTP method"
+                  hidden
+                >
+                  <li role="option" data-method="GET" aria-selected="true" tabindex="-1" class="method-option method-get">GET</li>
+                  <li role="option" data-method="POST" aria-selected="false" tabindex="-1" class="method-option method-post">POST</li>
+                  <li role="option" data-method="PUT" aria-selected="false" tabindex="-1" class="method-option method-put">PUT</li>
+                  <li role="option" data-method="PATCH" aria-selected="false" tabindex="-1" class="method-option method-patch">PATCH</li>
+                  <li role="option" data-method="DELETE" aria-selected="false" tabindex="-1" class="method-option method-delete">DELETE</li>
+                </ul>
+              </div>
+
+              <div class="url-input-wrapper">
+                <label for="request-url" class="sr-only">Request URL</label>
+                <input
+                  type="url"
+                  id="request-url"
+                  name="url"
+                  class="url-input"
+                  value="https://jsonplaceholder.typicode.com/users/1"
+                  placeholder="https://api.example.com/resource"
+                  autocomplete="off"
+                  spellcheck="false"
+                  required
+                />
+              </div>
+
+              <div class="send-action-group">
+                <button type="submit" id="send-request-btn" class="btn-send">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                  <span>Send</span>
+                </button>
+                <button
+                  type="button"
+                  id="send-options-trigger"
+                  class="btn-send-menu"
+                  aria-haspopup="menu"
+                  aria-expanded="false"
+                  aria-label="More send options"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <ul
+                  id="send-options-menu"
+                  class="dropdown-menu send-dropdown-menu"
+                  role="menu"
+                  aria-label="Send actions"
+                  hidden
+                >
+                  <li role="none">
+                    <button type="button" role="menuitem" class="dropdown-item" data-send-action="simulate">
+                      Simulate Mock Request
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button type="button" role="menuitem" class="dropdown-item" data-send-action="copy-curl">
+                      Copy as cURL
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button type="button" role="menuitem" class="dropdown-item" data-send-action="reset">
+                      Reset Request
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </form>
+
+            <!-- Middle Two-Column Split: Request Config & Response Info -->
+            <div class="workbench-middle-grid">
+              <!-- Request Configuration Panel -->
+              <section class="panel request-config-panel" aria-label="Request Configuration">
+                <div class="panel-tabs" role="tablist" aria-label="Request settings tabs">
+                  <button
+                    type="button"
+                    role="tab"
+                    id="config-tab-headers"
+                    class="panel-tab is-active"
+                    aria-selected="true"
+                    aria-controls="config-panel-headers"
+                    data-config-tab="headers"
+                  >
+                    Headers
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="config-tab-params"
+                    class="panel-tab"
+                    aria-selected="false"
+                    aria-controls="config-panel-params"
+                    data-config-tab="params"
+                    tabindex="-1"
+                  >
+                    Params
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="config-tab-body"
+                    class="panel-tab"
+                    aria-selected="false"
+                    aria-controls="config-panel-body"
+                    data-config-tab="body"
+                    tabindex="-1"
+                  >
+                    Body
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="config-tab-auth"
+                    class="panel-tab"
+                    aria-selected="false"
+                    aria-controls="config-panel-auth"
+                    data-config-tab="auth"
+                    tabindex="-1"
+                  >
+                    Auth
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="config-tab-settings"
+                    class="panel-tab"
+                    aria-selected="false"
+                    aria-controls="config-panel-settings"
+                    data-config-tab="settings"
+                    tabindex="-1"
+                  >
+                    Settings
+                  </button>
+                </div>
+
+                <!-- Headers Tab Panel -->
+                <div
+                  id="config-panel-headers"
+                  class="panel-tab-content is-active"
+                  role="tabpanel"
+                  aria-labelledby="config-tab-headers"
+                >
+                  <div class="kv-table-wrapper">
+                    <table class="kv-table" aria-label="Request headers">
+                      <thead>
+                        <tr>
+                          <th scope="col" class="kv-check-col">
+                            <span class="sr-only">Enabled</span>
+                          </th>
+                          <th scope="col">Key</th>
+                          <th scope="col">Value</th>
+                          <th scope="col" class="kv-action-col">
+                            <span class="sr-only">Actions</span>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody id="headers-table-body"></tbody>
+                    </table>
+                  </div>
+                  <div class="panel-actions-row">
+                    <button type="button" id="add-header-btn" class="btn-ghost-sm">
+                      + Add Header
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Params Tab Panel -->
+                <div
+                  id="config-panel-params"
+                  class="panel-tab-content"
+                  role="tabpanel"
+                  aria-labelledby="config-tab-params"
+                  hidden
+                >
+                  <div class="kv-table-wrapper">
+                    <table class="kv-table" aria-label="Query parameters">
+                      <thead>
+                        <tr>
+                          <th scope="col" class="kv-check-col">
+                            <span class="sr-only">Enabled</span>
+                          </th>
+                          <th scope="col">Key</th>
+                          <th scope="col">Value</th>
+                          <th scope="col" class="kv-action-col">
+                            <span class="sr-only">Actions</span>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody id="params-table-body"></tbody>
+                    </table>
+                  </div>
+                  <div class="panel-actions-row">
+                    <button type="button" id="add-param-btn" class="btn-ghost-sm">
+                      + Add Param
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Body Tab Panel -->
+                <div
+                  id="config-panel-body"
+                  class="panel-tab-content"
+                  role="tabpanel"
+                  aria-labelledby="config-tab-body"
+                  hidden
+                >
+                  <div class="body-toolbar">
+                    <div class="body-type-bar" role="radiogroup" aria-label="Request body format">
+                      <label class="radio-pill">
+                        <input type="radio" name="body-type" value="none" checked />
+                        <span>None</span>
+                      </label>
+                      <label class="radio-pill">
+                        <input type="radio" name="body-type" value="json" />
+                        <span>JSON</span>
+                      </label>
+                      <label class="radio-pill">
+                        <input type="radio" name="body-type" value="raw" />
+                        <span>Raw Text</span>
+                      </label>
+                    </div>
+                    <button
+                      type="button"
+                      id="format-json-btn"
+                      class="btn-ghost-sm"
+                      hidden
+                    >
+                      Format JSON
+                    </button>
+                  </div>
+
+                  <p id="body-empty-state" class="body-empty-state muted-note">
+                    No request body. Choose JSON or Raw Text above to compose a payload.
+                  </p>
+
+                  <label for="request-body-editor" class="sr-only">Request body payload</label>
+                  <textarea
+                    id="request-body-editor"
+                    class="code-textarea"
+                    rows="5"
+                    placeholder='{"title": "Sample Request", "body": "Example payload"}'
+                    spellcheck="false"
+                    hidden
+                  ></textarea>
+
+                  <p
+                    id="body-validation-feedback"
+                    class="status-badge"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                  ></p>
+                </div>
+
+                <!-- Auth Tab Panel -->
+                <div
+                  id="config-panel-auth"
+                  class="panel-tab-content"
+                  role="tabpanel"
+                  aria-labelledby="config-tab-auth"
+                  hidden
+                >
+                  <div class="form-field">
+                    <label for="auth-type-select" class="field-label">Auth Type</label>
+                    <select id="auth-type-select" class="select-input">
+                      <option value="none">No Auth</option>
+                      <option value="bearer">Bearer Token</option>
+                      <option value="basic">Basic Auth</option>
+                      <option value="api-key">API Key</option>
+                    </select>
+                  </div>
+                  <div id="auth-fields-container" class="auth-fields-container">
+                    <p class="muted-note">
+                      UI preview only. Do not enter real production credentials or secrets in frontend-only mode.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Settings Tab Panel -->
+                <div
+                  id="config-panel-settings"
+                  class="panel-tab-content"
+                  role="tabpanel"
+                  aria-labelledby="config-tab-settings"
+                  hidden
+                >
+                  <div class="settings-list">
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <label for="setting-timeout" class="setting-title">Request Timeout (seconds)</label>
+                        <p id="setting-timeout-desc" class="setting-description">
+                          Maximum wait time per request (1–120 seconds, default 30s).
+                        </p>
+                      </div>
+                      <input
+                        type="number"
+                        id="setting-timeout"
+                        class="number-input"
+                        min="1"
+                        max="120"
+                        step="1"
+                        value="30"
+                        aria-describedby="setting-timeout-desc"
+                      />
+                    </div>
+                    <p
+                      id="settings-timeout-error"
+                      class="status-badge status-error"
+                      role="alert"
+                      hidden
+                    ></p>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <label for="setting-follow-redirects" class="setting-title">Follow Redirects</label>
+                        <p id="setting-redirects-desc" class="setting-description">
+                          Automatically follow HTTP 3xx redirect responses when enabled.
+                        </p>
+                      </div>
+                      <input
+                        type="checkbox"
+                        id="setting-follow-redirects"
+                        class="toggle-switch"
+                        role="switch"
+                        aria-checked="true"
+                        aria-describedby="setting-redirects-desc"
+                        checked
+                      />
+                    </div>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <label for="setting-ssl-verification" class="setting-title">SSL Certificate Verification</label>
+                        <p id="setting-ssl-desc" class="setting-description">
+                          Verify TLS/SSL certificates on HTTPS requests. Recommended to keep enabled.
+                        </p>
+                      </div>
+                      <input
+                        type="checkbox"
+                        id="setting-ssl-verification"
+                        class="toggle-switch"
+                        role="switch"
+                        aria-checked="true"
+                        aria-describedby="setting-ssl-desc"
+                        checked
+                      />
+                    </div>
+                    <p
+                      id="settings-ssl-warning"
+                      class="status-badge status-warning settings-warning-banner"
+                      role="alert"
+                      hidden
+                    >
+                      Security warning: Disabling SSL certificate verification is insecure and exposes requests to man-in-the-middle attacks.
+                    </p>
+
+                    <div class="setting-row">
+                      <div class="setting-info">
+                        <label for="setting-auto-format-json" class="setting-title">Automatically Format JSON</label>
+                        <p id="setting-format-desc" class="setting-description">
+                          Pretty-print JSON responses automatically when viewing results.
+                        </p>
+                      </div>
+                      <input
+                        type="checkbox"
+                        id="setting-auto-format-json"
+                        class="toggle-switch"
+                        role="switch"
+                        aria-checked="true"
+                        aria-describedby="setting-format-desc"
+                        checked
+                      />
+                    </div>
+                  </div>
+
+                  <div class="settings-footer">
+                    <button type="button" id="reset-settings-btn" class="btn-ghost-sm">
+                      Clear Settings
+                    </button>
+                    <span
+                      id="settings-status-feedback"
+                      class="muted-note"
+                      role="status"
+                      aria-live="polite"
+                    ></span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Response Info Summary Card -->
+              <section
+                id="response-info-panel"
+                class="panel response-info-panel"
+                aria-labelledby="response-info-heading"
+                aria-live="polite"
+              >
+                <div class="response-info-header">
+                  <div class="response-info-title-group">
+                    <h2 id="response-info-heading" class="panel-title">Response Info</h2>
+                    <span
+                      id="response-mock-badge"
+                      class="mock-badge"
+                      title="Sample / simulated client-side response (no live network call)"
+                    >
+                      Mock Data
+                    </span>
+                  </div>
+                  <span id="response-status-badge" class="status-badge status-success">
+                    200 OK
+                  </span>
+                </div>
+
+                <dl class="response-meta-list">
+                  <div class="response-meta-item">
+                    <dt id="response-time-label">Simulated Time:</dt>
+                    <dd id="response-time">248 ms</dd>
+                  </div>
+                  <span class="meta-separator" aria-hidden="true">|</span>
+                  <div class="response-meta-item">
+                    <dt id="response-size-label">Sample Size:</dt>
+                    <dd id="response-size">482 B</dd>
+                  </div>
+                </dl>
+
+                <p id="response-simulation-note" class="simulation-disclaimer">
+                  Simulated preview response from sample dataset — not a live network request.
+                </p>
+              </section>
+            </div>
+
+            <!-- Bottom Two-Column Split: Request History & Response Body Viewer -->
+            <div class="workbench-bottom-grid">
+              <!-- Request History Panel -->
+              <section class="panel history-panel" aria-labelledby="history-heading">
+                <div class="panel-header-row">
+                  <div class="panel-title-with-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <h2 id="history-heading" class="panel-title">Request History</h2>
+                    <span id="history-source-badge" class="mock-badge-subtle" title="Persisted request history from backend database">Live</span>
+                  </div>
+                  <div class="history-panel-actions">
+                    <button type="button" id="refresh-history-btn" class="link-btn">
+                      Refresh
+                    </button>
+                    <button type="button" id="view-all-history-btn" class="link-btn">
+                      View All
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  id="history-workbench-feedback"
+                  class="history-feedback"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                ></div>
+
+                <ul
+                  id="history-list"
+                  class="history-list"
+                  aria-label="Recent request history"
+                >
+                  <li class="history-state-item">Loading request history...</li>
+                </ul>
+              </section>
+
+              <!-- Response Body Viewer Panel -->
+              <section
+                id="response-viewer-panel"
+                class="panel response-viewer-panel"
+                aria-label="Simulated Response Body Viewer"
+              >
+                <div class="response-toolbar">
+                  <div class="panel-tabs" role="tablist" aria-label="Response view mode">
+                    <button
+                      type="button"
+                      role="tab"
+                      id="response-tab-pretty"
+                      class="panel-tab is-active"
+                      aria-selected="true"
+                      aria-controls="response-panel-pretty"
+                      data-response-tab="pretty"
+                    >
+                      Pretty
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      id="response-tab-raw"
+                      class="panel-tab"
+                      aria-selected="false"
+                      aria-controls="response-panel-raw"
+                      data-response-tab="raw"
+                      tabindex="-1"
+                    >
+                      Raw
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      id="response-tab-preview"
+                      class="panel-tab"
+                      aria-selected="false"
+                      aria-controls="response-panel-preview"
+                      data-response-tab="preview"
+                      tabindex="-1"
+                    >
+                      Preview
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      id="response-tab-headers"
+                      class="panel-tab"
+                      aria-selected="false"
+                      aria-controls="response-panel-headers"
+                      data-response-tab="headers"
+                      tabindex="-1"
+                    >
+                      Headers
+                    </button>
+                  </div>
+
+                  <div class="response-toolbar-actions">
+                    <label for="response-format-select" class="sr-only">Response format</label>
+                    <select id="response-format-select" class="format-select">
+                      <option value="json" selected>JSON</option>
+                      <option value="text">Text</option>
+                      <option value="html">HTML</option>
+                    </select>
+
+                    <button
+                      type="button"
+                      id="copy-response-btn"
+                      class="icon-btn-sm"
+                      aria-label="Copy response body"
+                      title="Copy response"
+                    >
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                      </svg>
+                    </button>
+                    <span id="copy-feedback" class="sr-only" aria-live="polite"></span>
+                  </div>
+                </div>
+
+                <!-- Pretty View -->
+                <div
+                  id="response-panel-pretty"
+                  class="response-body-container is-active"
+                  role="tabpanel"
+                  aria-labelledby="response-tab-pretty"
+                >
+                  <div class="code-viewer" tabindex="0" aria-label="Formatted JSON sample response">
+                    <ol id="response-line-numbers" class="line-numbers" aria-hidden="true">
+                      <li>1</li>
+                      <li>2</li>
+                      <li>3</li>
+                      <li>4</li>
+                      <li>5</li>
+                      <li>6</li>
+                      <li>7</li>
+                      <li>8</li>
+                    </ol>
+                    <pre class="code-pre"><code id="response-code-pretty">{
+  "id": 1,
+  "name": "Leanne Graham",
+  "username": "Bret",
+  "email": "Sincere@example.com",
+  "phone": "1-770-736-8031",
+  "website": "hildegard.org"
+}</code></pre>
+                  </div>
+                </div>
+
+                <!-- Raw View -->
+                <div
+                  id="response-panel-raw"
+                  class="response-body-container"
+                  role="tabpanel"
+                  aria-labelledby="response-tab-raw"
+                  hidden
+                >
+                  <pre id="response-code-raw" class="code-raw" tabindex="0"></pre>
+                </div>
+
+                <!-- Preview View -->
+                <div
+                  id="response-panel-preview"
+                  class="response-body-container"
+                  role="tabpanel"
+                  aria-labelledby="response-tab-preview"
+                  hidden
+                >
+                  <div id="response-preview-content" class="response-preview" tabindex="0"></div>
+                </div>
+
+                <!-- Response Headers View -->
+                <div
+                  id="response-panel-headers"
+                  class="response-body-container"
+                  role="tabpanel"
+                  aria-labelledby="response-tab-headers"
+                  hidden
+                >
+                  <div class="kv-table-wrapper response-headers-wrapper">
+                    <table class="kv-table" aria-label="Response headers">
+                      <thead>
+                        <tr>
+                          <th scope="col">Header</th>
+                          <th scope="col">Value</th>
+                        </tr>
+                      </thead>
+                      <tbody id="response-headers-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- Pro Tip Banner -->
+            <aside class="tip-banner" aria-label="Productivity tip">
+              <div class="tip-content">
+                <svg class="tip-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18h6"></path>
+                  <path d="M10 22h4"></path>
+                  <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+                </svg>
+                <p class="tip-text">
+                  <strong>Pro Tip:</strong> Save your frequently used APIs in Collections for quick access!
+                </p>
+              </div>
+              <button type="button" id="tip-create-collection-btn" class="btn-outline-sm">
+                Create Collection →
+              </button>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Secondary Sidebar Views (Hidden by Default) -->
+        <section
+          id="view-history"
+          class="workspace-view"
+          data-view-panel="history"
+          aria-labelledby="view-history-heading"
+          hidden
+        >
+          <div class="panel secondary-view-panel history-view-panel">
+            <div class="panel-header-row">
+              <div>
+                <h2 id="view-history-heading" class="panel-title">Request History</h2>
+                <p class="muted-note">
+                  Search, filter, inspect, reload into a new tab, or delete persisted API executions. Authentication secrets remain redacted.
+                </p>
+              </div>
+              <button type="button" id="history-view-refresh-btn" class="btn-outline-sm">
+                Refresh
+              </button>
+            </div>
+
+            <form id="history-filter-form" class="history-toolbar" novalidate aria-label="Filter request history">
+              <div class="history-search-field">
+                <label for="history-search-input" class="sr-only">Search history by URL</label>
+                <input
+                  type="search"
+                  id="history-search-input"
+                  class="history-filter-input"
+                  placeholder="Search by URL..."
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="history-filter-controls">
+                <label for="history-method-filter" class="sr-only">Filter by HTTP method</label>
+                <select id="history-method-filter" class="history-filter-select">
+                  <option value="">All Methods</option>
+                  <option value="GET">GET</option>
+                  <option value="POST">POST</option>
+                  <option value="PUT">PUT</option>
+                  <option value="PATCH">PATCH</option>
+                  <option value="DELETE">DELETE</option>
+                </select>
+
+                <label for="history-status-filter" class="sr-only">Filter by response status</label>
+                <select id="history-status-filter" class="history-filter-select">
+                  <option value="">All Statuses</option>
+                  <option value="200">200 OK</option>
+                  <option value="201">201 Created</option>
+                  <option value="204">204 No Content</option>
+                  <option value="301">301 Moved</option>
+                  <option value="302">302 Found</option>
+                  <option value="400">400 Bad Request</option>
+                  <option value="401">401 Unauthorized</option>
+                  <option value="403">403 Forbidden</option>
+                  <option value="404">404 Not Found</option>
+                  <option value="429">429 Too Many Requests</option>
+                  <option value="500">500 Server Error</option>
+                  <option value="502">502 Bad Gateway</option>
+                  <option value="504">504 Gateway Timeout</option>
+                </select>
+
+                <button type="button" id="history-reset-filters-btn" class="btn-ghost-sm">
+                  Reset Filters
+                </button>
+              </div>
+            </form>
+
+            <div
+              id="history-view-feedback"
+              class="history-feedback"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
+
+            <div id="full-history-container" class="full-history-container">
+              <ul id="history-view-list" class="history-full-list" aria-label="Persisted request history entries">
+                <li class="history-state-item">Loading request history...</li>
+              </ul>
+            </div>
+
+            <nav id="history-pagination" class="history-pagination" aria-label="History pagination">
+              <span id="history-pagination-summary" class="muted-note">Page 1 of 1</span>
+              <div class="history-pagination-actions">
+                <button type="button" id="history-prev-page-btn" class="btn-outline-sm" disabled>
+                  Previous
+                </button>
+                <button type="button" id="history-next-page-btn" class="btn-outline-sm" disabled>
+                  Next
+                </button>
+              </div>
+            </nav>
+          </div>
+        </section>
+
+        <section
+          id="view-collections"
+          class="workspace-view"
+          data-view-panel="collections"
+          aria-labelledby="view-collections-heading"
+          hidden
+        >
+          <div class="panel secondary-view-panel">
+            <h2 id="view-collections-heading" class="panel-title">Collections (Sample Data)</h2>
+            <p class="muted-note">
+              Saved API collections are mocked in the browser during the frontend milestone.
+            </p>
+            <div id="collections-container"></div>
+          </div>
+        </section>
+
+        <section
+          id="view-environments"
+          class="workspace-view"
+          data-view-panel="environments"
+          aria-labelledby="view-environments-heading"
+          hidden
+        >
+          <div class="panel secondary-view-panel">
+            <h2 id="view-environments-heading" class="panel-title">Environments (Sample Data)</h2>
+            <p class="muted-note">
+              Environment variable previews (non-sensitive demo values only).
+            </p>
+            <div id="environments-container"></div>
+          </div>
+        </section>
+
+        <section
+          id="view-settings"
+          class="workspace-view"
+          data-view-panel="settings"
+          aria-labelledby="view-settings-heading"
+          hidden
+        >
+          <div class="panel secondary-view-panel">
+            <h2 id="view-settings-heading" class="panel-title">Workspace Settings</h2>
+            <p class="muted-note">
+              Frontend appearance and accessibility preferences.
+            </p>
+            <div id="settings-container"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

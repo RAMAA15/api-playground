@@ -1,0 +1,194 @@
+/* ==========================================================================
+   API Playground - Design Tokens & Theme Variables
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surface & Background Colors */
+  --bg-app: #0b0f17;
+  --bg-canvas: #0f141e;
+  --bg-surface: #151b26;
+  --bg-surface-elevated: #1c2433;
+  --bg-surface-hover: #222b3d;
+  --bg-input: #0e131d;
+  --bg-code: #0b0f17;
+  --bg-sidebar-active: rgba(47, 129, 247, 0.16);
+  --bg-history-selected: rgba(47, 129, 247, 0.14);
+  --bg-backdrop: rgba(4, 7, 13, 0.72);
+
+  /* Border Colors */
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-default: rgba(148, 163, 184, 0.24);
+  --border-strong: rgba(148, 163, 184, 0.38);
+
+  /* Text Colors (WCAG AA compliant contrast on dark surfaces) */
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-on-accent: #ffffff;
+
+  /* Brand & Interactive Accent */
+  --accent-primary: #2f81f7;
+  --accent-primary-hover: #428efb;
+  --accent-primary-active: #1f6feb;
+  --accent-soft: rgba(47, 129, 247, 0.15);
+  --accent-promo: #7c5cff;
+  --accent-promo-soft: rgba(124, 92, 255, 0.16);
+
+  /* Focus Indicators */
+  --focus-ring: #60a5fa;
+  --focus-ring-offset: #0f141e;
+
+  /* Semantic Status Colors */
+  --color-success: #22c55e;
+  --color-success-text: #4ade80;
+  --bg-success: rgba(34, 197, 94, 0.16);
+
+  --color-warning: #f59e0b;
+  --color-warning-text: #fbbf24;
+  --bg-warning: rgba(245, 158, 11, 0.16);
+
+  --color-danger: #ef4444;
+  --color-danger-text: #f87171;
+  --bg-danger: rgba(239, 68, 68, 0.16);
+
+  --color-info: #38bdf8;
+  --color-info-text: #60a5fa;
+  --bg-info: rgba(56, 189, 248, 0.15);
+
+  /* HTTP Method Semantic Colors */
+  --method-get: #60a5fa;
+  --method-post: #fbbf24;
+  --method-put: #38bdf8;
+  --method-patch: #c084fc;
+  --method-delete: #f87171;
+
+  --dot-get: #22c55e;
+  --dot-post: #f59e0b;
+  --dot-put: #38bdf8;
+  --dot-patch: #a855f7;
+  --dot-delete: #ef4444;
+
+  /* Syntax Highlighting Tokens */
+  --syntax-key: #e5c07b;
+  --syntax-string: #e09575;
+  --syntax-number: #79c0ff;
+  --syntax-boolean: #c084fc;
+  --syntax-null: #94a3b8;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+  --shadow-accent: 0 4px 14px rgba(47, 129, 247, 0.28);
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.8125rem;   /* 13px */
+  --text-base: 0.875rem;  /* 14px */
+  --text-md: 0.9375rem;   /* 15px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+
+  /* Spacing Scale (4px / 8px rhythm) */
+  --space-1: 0.25rem;     /* 4px */
+  --space-2: 0.5rem;      /* 8px */
+  --space-3: 0.75rem;     /* 12px */
+  --space-4: 1rem;        /* 16px */
+  --space-5: 1.25rem;     /* 20px */
+  --space-6: 1.5rem;      /* 24px */
+
+  /* Border Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Layout Dimensions */
+  --header-height: 64px;
+  --sidebar-width: 220px;
+
+  /* Transitions */
+  --transition-fast: 140ms ease;
+  --transition-normal: 220ms ease;
+}
+
+/* ==========================================================================
+   Light Theme Overrides
+   ========================================================================== */
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-app: #ffffff;
+  --bg-canvas: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f8fafc;
+  --bg-surface-hover: #e2e8f0;
+  --bg-input: #f8fafc;
+  --bg-code: #f8fafc;
+  --bg-sidebar-active: rgba(37, 99, 235, 0.12);
+  --bg-history-selected: rgba(37, 99, 235, 0.09);
+  --bg-backdrop: rgba(15, 23, 42, 0.45);
+
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-default: rgba(15, 23, 42, 0.18);
+  --border-strong: rgba(15, 23, 42, 0.32);
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-on-accent: #ffffff;
+
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-primary-active: #1e40af;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --accent-promo: #6d28d9;
+  --accent-promo-soft: rgba(109, 40, 217, 0.12);
+
+  --focus-ring: #1d4ed8;
+  --focus-ring-offset: #ffffff;
+
+  --color-success: #16a34a;
+  --color-success-text: #15803d;
+  --bg-success: rgba(22, 163, 74, 0.12);
+
+  --color-warning: #d97706;
+  --color-warning-text: #b45309;
+  --bg-warning: rgba(217, 119, 6, 0.12);
+
+  --color-danger: #dc2626;
+  --color-danger-text: #b91c1c;
+  --bg-danger: rgba(220, 38, 38, 0.12);
+
+  --color-info: #0284c7;
+  --color-info-text: #0369a1;
+  --bg-info: rgba(2, 132, 199, 0.12);
+
+  --method-get: #1d4ed8;
+  --method-post: #b45309;
+  --method-put: #0369a1;
+  --method-patch: #7e22ce;
+  --method-delete: #b91c1c;
+
+  --dot-get: #16a34a;
+  --dot-post: #d97706;
+  --dot-put: #0284c7;
+  --dot-patch: #9333ea;
+  --dot-delete: #dc2626;
+
+  --syntax-key: #9a3412;
+  --syntax-string: #0f766e;
+  --syntax-number: #1d4ed8;
+  --syntax-boolean: #7e22ce;
+  --syntax-null: #475569;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-accent: 0 4px 12px rgba(37, 99, 235, 0.22);
+}
